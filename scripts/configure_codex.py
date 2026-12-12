@@ -19,6 +19,11 @@ except ModuleNotFoundError:  # Python < 3.11
 TOP_LEVEL_TABLE = re.compile(r"^\s*\[")
 MODEL_CATALOG_VALUE = re.compile(r'^\s*model_catalog_json\s*=\s*"((?:\\.|[^"])*)"\s*$')
 ASSIGNMENT = re.compile(r"^\s*([A-Za-z0-9_.-]+)\s*=")
+ENV_KEY_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+DEFAULT_PROVIDER_ID = "xcli"
+DEFAULT_PROVIDER_NAME = "Xcli"
+DEFAULT_ENV_KEY = "XCLI_API_KEY"
+LEGACY_PROVIDER_KEYS = frozenset({"experimental_bearer_token", "requires_openai_auth", "http_headers"})
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -44,6 +49,13 @@ def toml_bool(value: bool) -> str:
     return "true" if value else "false"
 
 
+def validate_env_key(value: str) -> str:
+    cleaned = value.strip()
+    if not ENV_KEY_NAME.fullmatch(cleaned):
+        raise ValueError(f"invalid environment variable name for env_key: {value!r}")
+    return cleaned
+
+
 def section_bounds(lines: list[str], header: str) -> tuple[int, int] | None:
     start = next((index for index, line in enumerate(lines) if line.strip() == header), None)
     if start is None:
@@ -64,7 +76,13 @@ def section_has_key(lines: list[str], start: int, end: int, key: str) -> bool:
     return False
 
 
-def update_section(text: str, header: str, assignments: dict[str, str], append_missing: bool = True) -> tuple[str, bool]:
+def update_section(
+    text: str,
+    header: str,
+    assignments: dict[str, str],
+    append_missing: bool = True,
+    remove_keys: frozenset[str] | set[str] | None = None,
+) -> tuple[str, bool]:
     lines = text.splitlines(keepends=True)
     bounds = section_bounds(lines, header)
     if bounds is None:
@@ -75,23 +93,37 @@ def update_section(text: str, header: str, assignments: dict[str, str], append_m
     start, end = bounds
     changed = False
     seen: set[str] = set()
-    for index in range(start + 1, end):
-        match = ASSIGNMENT.match(lines[index])
-        if not match or match.group(1) not in assignments:
+    removed = remove_keys or frozenset()
+    kept_body: list[str] = []
+    for line in lines[start + 1 : end]:
+        match = ASSIGNMENT.match(line)
+        if not match:
+            kept_body.append(line)
             continue
         key = match.group(1)
+        if key in removed and key not in assignments:
+            changed = True
+            continue
+        if key not in assignments:
+            kept_body.append(line)
+            continue
         seen.add(key)
         replacement = f"{key} = {assignments[key]}\n"
-        if lines[index] != replacement:
-            lines[index] = replacement
+        if line != replacement:
             changed = True
+        kept_body.append(replacement)
     if append_missing:
         missing = [(key, value) for key, value in assignments.items() if key not in seen]
         if missing:
-            insertion = end
-            lines[insertion:insertion] = [f"{key} = {value}\n" for key, value in missing]
+            kept_body.extend(f"{key} = {value}\n" for key, value in missing)
             changed = True
+    lines[start + 1 : end] = kept_body
     return "".join(lines), changed
+
+
+def normalize_provider_base_url(provider_base_url: str) -> str:
+    host = provider_base_url.strip().rstrip("/")
+    return host if host.endswith("/v1") else f"{host}/v1"
 
 
 def update_codex_config(
@@ -100,8 +132,9 @@ def update_codex_config(
     catalog: Path | None = None,
     model: str | None = None,
     provider_base_url: str | None = None,
-    api_key: str | None = None,
-    requires_openai_auth: bool | None = None,
+    provider_id: str = DEFAULT_PROVIDER_ID,
+    provider_name: str = DEFAULT_PROVIDER_NAME,
+    env_key: str | None = DEFAULT_ENV_KEY,
     image_generation: bool | None = None,
     remote_connections: bool | None = None,
 ) -> tuple[str, bool]:
@@ -112,32 +145,29 @@ def update_codex_config(
         top_level["model_catalog_json"] = toml_string(catalog)
     if model is not None:
         top_level.update({
-            "model_provider": '"xclis_ai"',
+            "model_provider": toml_string(provider_id),
             "model": toml_string(model),
-            "disable_response_storage": "true",
             "model_reasoning_effort": '"medium"',
-            "service_tier": '"default"',
-            "approval_policy": '"never"',
-            "approvals_reviewer": '"user"',
+            "preferred_auth_method": '"apikey"',
         })
     for key, value in top_level.items():
         next_text, next_changed = update_top_level(updated, key, value)
         updated, changed = next_text, changed or next_changed
 
     if provider_base_url is not None:
-        host = provider_base_url.rstrip("/")
+        resolved_env_key = validate_env_key(env_key or DEFAULT_ENV_KEY)
         provider_values = {
-            "name": '"OpenAI"',
-            "base_url": toml_string(f"{host}/v1"),
+            "name": toml_string(provider_name),
+            "base_url": toml_string(normalize_provider_base_url(provider_base_url)),
+            "env_key": toml_string(resolved_env_key),
             "wire_api": '"responses"',
-            "requires_openai_auth": toml_bool(bool(requires_openai_auth)),
-            "http_headers": f"{{ \"x-openai-actor-authorization\" = {toml_string(host)} }}",
         }
-        provider_lines = updated.splitlines(keepends=True)
-        provider_bounds = section_bounds(provider_lines, "[model_providers.xclis_ai]")
-        if api_key is not None or provider_bounds is None or not section_has_key(provider_lines, *provider_bounds, "experimental_bearer_token"):
-            provider_values["experimental_bearer_token"] = toml_string(api_key or "YOUR-API-KEY")
-        next_text, next_changed = update_section(updated, "[model_providers.xclis_ai]", provider_values)
+        next_text, next_changed = update_section(
+            updated,
+            f"[model_providers.{provider_id}]",
+            provider_values,
+            remove_keys=LEGACY_PROVIDER_KEYS,
+        )
         updated, changed = next_text, changed or next_changed
 
     if image_generation is not None or remote_connections is not None:
@@ -168,8 +198,17 @@ def update_top_level(text: str, key: str, value: str) -> tuple[str, bool]:
                 return text, False
             lines[index] = replacement
             return "".join(lines), True
-    prefix = "# Managed by codex-model-sync.\n" if not any(line.startswith("# Managed by codex-model-sync.") for line in lines[:first_table]) else ""
-    return prefix + replacement + text, True
+    header_index = next(
+        (index for index in range(first_table) if lines[index].startswith("# Managed by codex-model-sync.")),
+        None,
+    )
+    if header_index is None:
+        return "# Managed by codex-model-sync.\n" + replacement + text, True
+    insert_at = first_table
+    while insert_at > header_index + 1 and not lines[insert_at - 1].strip():
+        insert_at -= 1
+    lines.insert(insert_at, replacement)
+    return "".join(lines), True
 
 
 def update_config(text: str, catalog: Path) -> tuple[str, bool]:

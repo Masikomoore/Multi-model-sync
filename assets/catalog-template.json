@@ -1,9 +1,69 @@
 {
   "models": [
     {
-      "slug": "gpt-5.6-sol",
-      "display_name": "GPT-5.6 Sol",
-      "description": "Frontier coding model via xclis GPT-Stable",
+      "slug": "gpt-6.3-astra",
+      "display_name": "GPT-6.3 Astra",
+      "description": "Frontier flagship coding model via xcli.si GPT-STABLE",
+      "default_reasoning_level": "medium",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 0,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": true,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "web_search_tool_type": "text_and_image",
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "experimental_supported_tools": [],
+      "context_window": 272000,
+      "max_context_window": 1050000,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "description": "Fast, go-to coding model via xcli.si GPT-STABLE",
       "default_reasoning_level": "low",
       "supported_reasoning_levels": [
         {
@@ -34,72 +94,12 @@
       "shell_type": "unified_exec",
       "visibility": "list",
       "supported_in_api": true,
-      "priority": 0,
-      "service_tiers": [
-        {
-          "id": "priority",
-          "name": "Priority",
-          "description": "Priority routing via xclis"
-        }
-      ],
-      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
-      "supports_reasoning_summaries": true,
-      "default_reasoning_summary": "auto",
-      "support_verbosity": true,
-      "default_verbosity": "low",
-      "apply_patch_tool_type": "freeform",
-      "truncation_policy": {
-        "mode": "tokens",
-        "limit": 10000
-      },
-      "web_search_tool_type": "text_and_image",
-      "supports_parallel_tool_calls": true,
-      "supports_image_detail_original": true,
-      "experimental_supported_tools": [],
-      "context_window": 272000,
-      "max_context_window": 1050000,
-      "effective_context_window_percent": 95,
-      "input_modalities": [
-        "text",
-        "image"
-      ]
-    },
-    {
-      "slug": "gpt-6-astra",
-      "display_name": "GPT-6 Astra",
-      "description": "Frontier coding model via xclis GPT-Stable",
-      "default_reasoning_level": "high",
-      "supported_reasoning_levels": [
-        {
-          "effort": "low",
-          "description": "Fast"
-        },
-        {
-          "effort": "medium",
-          "description": "Balanced"
-        },
-        {
-          "effort": "high",
-          "description": "Deep"
-        },
-        {
-          "effort": "xhigh",
-          "description": "Extra deep"
-        },
-        {
-          "effort": "max",
-          "description": "Maximum"
-        }
-      ],
-      "shell_type": "unified_exec",
-      "visibility": "list",
-      "supported_in_api": true,
       "priority": 1,
       "service_tiers": [
         {
           "id": "priority",
           "name": "Priority",
-          "description": "Priority routing via xclis"
+          "description": "Priority routing via xcli.si"
         }
       ],
       "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
@@ -116,67 +116,7 @@
       "supports_parallel_tool_calls": true,
       "supports_image_detail_original": true,
       "experimental_supported_tools": [],
-      "context_window": 272000,
-      "max_context_window": 1050000,
-      "effective_context_window_percent": 95,
-      "input_modalities": [
-        "text",
-        "image"
-      ]
-    },
-    {
-      "slug": "gpt-6-sol",
-      "display_name": "GPT-6 Sol",
-      "description": "Frontier coding model via xclis GPT-Stable",
-      "default_reasoning_level": "medium",
-      "supported_reasoning_levels": [
-        {
-          "effort": "low",
-          "description": "Fast"
-        },
-        {
-          "effort": "medium",
-          "description": "Balanced"
-        },
-        {
-          "effort": "high",
-          "description": "Deep"
-        },
-        {
-          "effort": "xhigh",
-          "description": "Extra deep"
-        },
-        {
-          "effort": "max",
-          "description": "Maximum"
-        }
-      ],
-      "shell_type": "unified_exec",
-      "visibility": "list",
-      "supported_in_api": true,
-      "priority": 5,
-      "service_tiers": [
-        {
-          "id": "priority",
-          "name": "Priority",
-          "description": "Priority routing via xclis"
-        }
-      ],
-      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
-      "supports_reasoning_summaries": true,
-      "default_reasoning_summary": "auto",
-      "support_verbosity": true,
-      "default_verbosity": "low",
-      "apply_patch_tool_type": "freeform",
-      "truncation_policy": {
-        "mode": "tokens",
-        "limit": 10000
-      },
-      "web_search_tool_type": "text_and_image",
-      "supports_parallel_tool_calls": true,
-      "supports_image_detail_original": true,
-      "experimental_supported_tools": [],
-      "context_window": 272000,
+      "context_window": 500000,
       "max_context_window": 872000,
       "effective_context_window_percent": 95,
       "input_modalities": [
@@ -185,70 +125,10 @@
       ]
     },
     {
-      "slug": "gpt-6.1-sol",
-      "display_name": "GPT-6.1 Sol",
-      "description": "Frontier coding model via xclis GPT-Stable",
-      "default_reasoning_level": "medium",
-      "supported_reasoning_levels": [
-        {
-          "effort": "low",
-          "description": "Fast"
-        },
-        {
-          "effort": "medium",
-          "description": "Balanced"
-        },
-        {
-          "effort": "high",
-          "description": "Deep"
-        },
-        {
-          "effort": "xhigh",
-          "description": "Extra deep"
-        },
-        {
-          "effort": "max",
-          "description": "Maximum"
-        }
-      ],
-      "shell_type": "unified_exec",
-      "visibility": "list",
-      "supported_in_api": true,
-      "priority": 8,
-      "service_tiers": [
-        {
-          "id": "priority",
-          "name": "Priority",
-          "description": "Priority routing via xclis"
-        }
-      ],
-      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
-      "supports_reasoning_summaries": true,
-      "default_reasoning_summary": "auto",
-      "support_verbosity": true,
-      "default_verbosity": "low",
-      "apply_patch_tool_type": "freeform",
-      "truncation_policy": {
-        "mode": "tokens",
-        "limit": 10000
-      },
-      "web_search_tool_type": "text_and_image",
-      "supports_parallel_tool_calls": true,
-      "supports_image_detail_original": true,
-      "experimental_supported_tools": [],
-      "context_window": 272000,
-      "max_context_window": 872000,
-      "effective_context_window_percent": 95,
-      "input_modalities": [
-        "text",
-        "image"
-      ]
-    },
-    {
-      "slug": "gpt-5.6-terra",
-      "display_name": "GPT-5.6 Terra",
-      "description": "Balanced coding model via xclis GPT-Stable",
-      "default_reasoning_level": "medium",
+      "slug": "gpt-6.2-astra",
+      "display_name": "GPT-6.2 Astra",
+      "description": "Frontier coding model via xcli.si GPT-STABLE",
+      "default_reasoning_level": "low",
       "supported_reasoning_levels": [
         {
           "effort": "low",
@@ -283,7 +163,199 @@
         {
           "id": "priority",
           "name": "Priority",
-          "description": "Priority routing via xclis"
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": true,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "web_search_tool_type": "text_and_image",
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "experimental_supported_tools": [],
+      "context_window": 272000,
+      "max_context_window": 872000,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gpt-6.1-sol",
+      "display_name": "GPT-6.1 Sol",
+      "description": "Frontier coding model via xcli.si GPT-STABLE",
+      "default_reasoning_level": "low",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        },
+        {
+          "effort": "ultra",
+          "description": "Maximum with delegation"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 3,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": true,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "web_search_tool_type": "text_and_image",
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "experimental_supported_tools": [],
+      "context_window": 500000,
+      "max_context_window": 872000,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gpt-6.1-terra",
+      "display_name": "GPT-6.1 Terra",
+      "description": "Balanced coding model via xcli.si GPT-STABLE",
+      "default_reasoning_level": "low",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        },
+        {
+          "effort": "ultra",
+          "description": "Maximum with delegation"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 4,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": true,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "web_search_tool_type": "text_and_image",
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "experimental_supported_tools": [],
+      "context_window": 500000,
+      "max_context_window": 872000,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gpt-6-astra",
+      "display_name": "GPT-6 Astra",
+      "description": "Frontier coding model via xcli.si GPT-STABLE",
+      "default_reasoning_level": "high",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        },
+        {
+          "effort": "ultra",
+          "description": "Maximum with delegation"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 5,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
         }
       ],
       "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
@@ -309,9 +381,9 @@
       ]
     },
     {
-      "slug": "gpt-5.6-luna",
-      "display_name": "GPT-5.6 Luna",
-      "description": "Fast coding model via xclis GPT-Stable",
+      "slug": "gpt-6-sol",
+      "display_name": "GPT-6 Sol",
+      "description": "Frontier coding model via xcli.si GPT-STABLE",
       "default_reasoning_level": "medium",
       "supported_reasoning_levels": [
         {
@@ -333,17 +405,21 @@
         {
           "effort": "max",
           "description": "Maximum"
+        },
+        {
+          "effort": "ultra",
+          "description": "Maximum with delegation"
         }
       ],
       "shell_type": "unified_exec",
       "visibility": "list",
       "supported_in_api": true,
-      "priority": 3,
+      "priority": 6,
       "service_tiers": [
         {
           "id": "priority",
           "name": "Priority",
-          "description": "Priority routing via xclis"
+          "description": "Priority routing via xcli.si"
         }
       ],
       "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
@@ -371,123 +447,7 @@
     {
       "slug": "gpt-6-luna",
       "display_name": "GPT-6 Luna",
-      "description": "Fast coding model via xclis GPT-Stable",
-      "default_reasoning_level": "medium",
-      "supported_reasoning_levels": [
-        {
-          "effort": "low",
-          "description": "Fast"
-        },
-        {
-          "effort": "medium",
-          "description": "Balanced"
-        },
-        {
-          "effort": "high",
-          "description": "Deep"
-        },
-        {
-          "effort": "xhigh",
-          "description": "Extra deep"
-        },
-        {
-          "effort": "max",
-          "description": "Maximum"
-        }
-      ],
-      "shell_type": "unified_exec",
-      "visibility": "list",
-      "supported_in_api": true,
-      "priority": 6,
-      "service_tiers": [
-        {
-          "id": "priority",
-          "name": "Priority",
-          "description": "Priority routing via xclis"
-        }
-      ],
-      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
-      "supports_reasoning_summaries": true,
-      "default_reasoning_summary": "auto",
-      "support_verbosity": true,
-      "default_verbosity": "low",
-      "apply_patch_tool_type": "freeform",
-      "truncation_policy": {
-        "mode": "tokens",
-        "limit": 10000
-      },
-      "web_search_tool_type": "text_and_image",
-      "supports_parallel_tool_calls": true,
-      "supports_image_detail_original": true,
-      "experimental_supported_tools": [],
-      "context_window": 272000,
-      "max_context_window": 872000,
-      "effective_context_window_percent": 95,
-      "input_modalities": [
-        "text",
-        "image"
-      ]
-    },
-    {
-      "slug": "gpt-5.5",
-      "display_name": "GPT-5.5",
-      "description": "Coding model via xclis GPT-Stable",
-      "default_reasoning_level": "medium",
-      "supported_reasoning_levels": [
-        {
-          "effort": "low",
-          "description": "Fast"
-        },
-        {
-          "effort": "medium",
-          "description": "Balanced"
-        },
-        {
-          "effort": "high",
-          "description": "Deep"
-        },
-        {
-          "effort": "xhigh",
-          "description": "Extra deep"
-        }
-      ],
-      "shell_type": "unified_exec",
-      "visibility": "list",
-      "supported_in_api": true,
-      "priority": 4,
-      "service_tiers": [
-        {
-          "id": "priority",
-          "name": "Priority",
-          "description": "Priority routing via xclis"
-        }
-      ],
-      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
-      "supports_reasoning_summaries": true,
-      "default_reasoning_summary": "auto",
-      "support_verbosity": true,
-      "default_verbosity": "low",
-      "apply_patch_tool_type": "freeform",
-      "truncation_policy": {
-        "mode": "tokens",
-        "limit": 10000
-      },
-      "web_search_tool_type": "text_and_image",
-      "supports_parallel_tool_calls": true,
-      "supports_image_detail_original": true,
-      "experimental_supported_tools": [],
-      "context_window": 272000,
-      "max_context_window": 1050000,
-      "effective_context_window_percent": 95,
-      "input_modalities": [
-        "text",
-        "image"
-      ]
-    },
-    {
-      "slug": "codex-auto-review",
-      "display_name": "Codex Auto Review",
-      "description": "Codex review route via xclis GPT-Stable",
+      "description": "Fast coding model via xcli.si GPT-STABLE",
       "default_reasoning_level": "medium",
       "supported_reasoning_levels": [
         {
@@ -519,7 +479,71 @@
         {
           "id": "priority",
           "name": "Priority",
-          "description": "Priority routing via xclis"
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": true,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "web_search_tool_type": "text_and_image",
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "experimental_supported_tools": [],
+      "context_window": 272000,
+      "max_context_window": 872000,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gpt-5.6-sol",
+      "display_name": "GPT-5.6 Sol",
+      "description": "Frontier coding model via xcli.si GPT-STABLE",
+      "default_reasoning_level": "low",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        },
+        {
+          "effort": "ultra",
+          "description": "Maximum with delegation"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 8,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
         }
       ],
       "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
@@ -545,9 +569,253 @@
       ]
     },
     {
-      "slug": "grok-4.7",
-      "display_name": "Grok 4.7",
-      "description": "xAI-compatible coding route via xclis GPT-Stable",
+      "slug": "gpt-5.6-terra",
+      "display_name": "GPT-5.6 Terra",
+      "description": "Balanced coding model via xcli.si GPT-STABLE",
+      "default_reasoning_level": "medium",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        },
+        {
+          "effort": "ultra",
+          "description": "Maximum with delegation"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 9,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": true,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "web_search_tool_type": "text_and_image",
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "experimental_supported_tools": [],
+      "context_window": 272000,
+      "max_context_window": 1050000,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gpt-5.6-luna",
+      "display_name": "GPT-5.6 Luna",
+      "description": "Fast coding model via xcli.si GPT-STABLE",
+      "default_reasoning_level": "medium",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 10,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": true,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "web_search_tool_type": "text_and_image",
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "experimental_supported_tools": [],
+      "context_window": 272000,
+      "max_context_window": 872000,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gpt-reserve",
+      "display_name": "GPT Reserve",
+      "description": "Reserve OpenAI coding route via xcli.si GPT-STABLE",
+      "default_reasoning_level": "medium",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 11,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": true,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "web_search_tool_type": "text_and_image",
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "experimental_supported_tools": [],
+      "context_window": 272000,
+      "max_context_window": 872000,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "codex-auto-review",
+      "display_name": "Codex Auto Review",
+      "description": "Codex review route via xcli.si GPT-STABLE",
+      "default_reasoning_level": "medium",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 12,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": true,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "web_search_tool_type": "text_and_image",
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": true,
+      "experimental_supported_tools": [],
+      "context_window": 272000,
+      "max_context_window": 1050000,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "display_name": "Gemini 4 Carbon",
+      "description": "Gemini 4 deep reasoning route via xcli.si GPT-STABLE",
       "default_reasoning_level": "high",
       "supported_reasoning_levels": [
         {
@@ -564,7 +832,7 @@
         },
         {
           "effort": "xhigh",
-          "description": "Mapped to high by Sub2API"
+          "description": "Extra deep"
         }
       ],
       "shell_type": "unified_exec",
@@ -575,7 +843,7 @@
         {
           "id": "priority",
           "name": "Priority",
-          "description": "Priority routing via xclis"
+          "description": "Priority routing via xcli.si"
         }
       ],
       "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
@@ -590,8 +858,8 @@
       "supports_parallel_tool_calls": false,
       "supports_image_detail_original": false,
       "experimental_supported_tools": [],
-      "context_window": 450000,
-      "max_context_window": 500000,
+      "context_window": 1048576,
+      "max_context_window": 1048576,
       "effective_context_window_percent": 95,
       "input_modalities": [
         "text",
@@ -599,9 +867,63 @@
       ]
     },
     {
-      "slug": "gemini-3.8-flash",
-      "display_name": "Gemini 3.8 Flash",
-      "description": "Gemini coding route via xclis GPT-Stable",
+      "slug": "gemini-4-neon",
+      "display_name": "Gemini 4 Neon",
+      "description": "Gemini 4 balanced reasoning route via xcli.si GPT-STABLE",
+      "default_reasoning_level": "high",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 21,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": false,
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "supports_parallel_tool_calls": false,
+      "supports_image_detail_original": false,
+      "experimental_supported_tools": [],
+      "context_window": 1048576,
+      "max_context_window": 1048576,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gemini-4-hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "description": "Gemini 4 fast coding route via xcli.si GPT-STABLE",
       "default_reasoning_level": "medium",
       "supported_reasoning_levels": [
         {
@@ -615,6 +937,172 @@
         {
           "effort": "high",
           "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 22,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": false,
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "supports_parallel_tool_calls": false,
+      "supports_image_detail_original": false,
+      "experimental_supported_tools": [],
+      "context_window": 1048576,
+      "max_context_window": 1048576,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "gemini-3.8-flash",
+      "display_name": "Gemini 3.8 Flash",
+      "description": "Gemini coding route via xcli.si GPT-STABLE",
+      "default_reasoning_level": "medium",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 23,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": false,
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "supports_parallel_tool_calls": false,
+      "supports_image_detail_original": false,
+      "experimental_supported_tools": [],
+      "context_window": 1048576,
+      "max_context_window": 1048576,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
+      "description": "Kimi K3.1 Pro coding route via xcli.si GPT-STABLE. Multimodal; 1M context.",
+      "default_reasoning_level": "high",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 24,
+      "service_tiers": [
+        {
+          "id": "priority",
+          "name": "Priority",
+          "description": "Priority routing via xcli.si"
+        }
+      ],
+      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
+      "supports_reasoning_summaries": true,
+      "default_reasoning_summary": "auto",
+      "support_verbosity": false,
+      "apply_patch_tool_type": "freeform",
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "supports_parallel_tool_calls": false,
+      "supports_image_detail_original": false,
+      "experimental_supported_tools": [],
+      "context_window": 1048576,
+      "max_context_window": 1048576,
+      "effective_context_window_percent": 95,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    },
+    {
+      "slug": "deepseek-v4.1-flash-1017",
+      "display_name": "DeepSeek V4.1 Flash (1017)",
+      "description": "DeepSeek coding route via xcli.si GPT-STABLE",
+      "default_reasoning_level": "high",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast"
+        },
+        {
+          "effort": "medium",
+          "description": "Balanced"
+        },
+        {
+          "effort": "high",
+          "description": "Deep"
+        },
+        {
+          "effort": "xhigh",
+          "description": "Extra deep"
         }
       ],
       "shell_type": "unified_exec",
@@ -625,7 +1113,7 @@
         {
           "id": "priority",
           "name": "Priority",
-          "description": "Priority routing via xclis"
+          "description": "Priority routing via xcli.si"
         }
       ],
       "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
@@ -640,165 +1128,8 @@
       "supports_parallel_tool_calls": false,
       "supports_image_detail_original": false,
       "experimental_supported_tools": [],
-      "context_window": 1048576,
+      "context_window": 262144,
       "max_context_window": 1048576,
-      "effective_context_window_percent": 95,
-      "input_modalities": [
-        "text",
-        "image"
-      ]
-    },
-    {
-      "slug": "gemini-3.7-flash",
-      "display_name": "Gemini 3.7 Flash",
-      "description": "Gemini coding route via xclis GPT-Stable",
-      "default_reasoning_level": "medium",
-      "supported_reasoning_levels": [
-        {
-          "effort": "low",
-          "description": "Fast"
-        },
-        {
-          "effort": "medium",
-          "description": "Balanced"
-        },
-        {
-          "effort": "high",
-          "description": "Deep"
-        }
-      ],
-      "shell_type": "unified_exec",
-      "visibility": "list",
-      "supported_in_api": true,
-      "priority": 26,
-      "service_tiers": [
-        {
-          "id": "priority",
-          "name": "Priority",
-          "description": "Priority routing via xclis"
-        }
-      ],
-      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
-      "supports_reasoning_summaries": true,
-      "default_reasoning_summary": "auto",
-      "support_verbosity": false,
-      "apply_patch_tool_type": "freeform",
-      "truncation_policy": {
-        "mode": "tokens",
-        "limit": 10000
-      },
-      "supports_parallel_tool_calls": false,
-      "supports_image_detail_original": false,
-      "experimental_supported_tools": [],
-      "context_window": 1048576,
-      "max_context_window": 1048576,
-      "effective_context_window_percent": 95,
-      "input_modalities": [
-        "text",
-        "image"
-      ]
-    },
-    {
-      "slug": "kimi-k3",
-      "display_name": "Kimi K3",
-      "description": "Kimi coding route via xclis GPT-Stable",
-      "default_reasoning_level": "high",
-      "supported_reasoning_levels": [
-        {
-          "effort": "low",
-          "description": "Fast"
-        },
-        {
-          "effort": "medium",
-          "description": "Balanced"
-        },
-        {
-          "effort": "high",
-          "description": "Deep"
-        },
-        {
-          "effort": "xhigh",
-          "description": "Extra deep"
-        }
-      ],
-      "shell_type": "unified_exec",
-      "visibility": "list",
-      "supported_in_api": true,
-      "priority": 27,
-      "service_tiers": [
-        {
-          "id": "priority",
-          "name": "Priority",
-          "description": "Priority routing via xclis"
-        }
-      ],
-      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
-      "supports_reasoning_summaries": true,
-      "default_reasoning_summary": "auto",
-      "support_verbosity": false,
-      "apply_patch_tool_type": "freeform",
-      "truncation_policy": {
-        "mode": "tokens",
-        "limit": 10000
-      },
-      "supports_parallel_tool_calls": false,
-      "supports_image_detail_original": false,
-      "experimental_supported_tools": [],
-      "context_window": 256000,
-      "max_context_window": 262144,
-      "effective_context_window_percent": 95,
-      "input_modalities": [
-        "text"
-      ]
-    },
-    {
-      "slug": "deepseek-v4.1-flash",
-      "display_name": "DeepSeek V4.1 Flash",
-      "description": "DeepSeek coding route via xclis GPT-Stable",
-      "default_reasoning_level": "high",
-      "supported_reasoning_levels": [
-        {
-          "effort": "low",
-          "description": "Fast"
-        },
-        {
-          "effort": "medium",
-          "description": "Balanced"
-        },
-        {
-          "effort": "high",
-          "description": "Deep"
-        },
-        {
-          "effort": "xhigh",
-          "description": "Extra deep"
-        }
-      ],
-      "shell_type": "unified_exec",
-      "visibility": "list",
-      "supported_in_api": true,
-      "priority": 28,
-      "service_tiers": [
-        {
-          "id": "priority",
-          "name": "Priority",
-          "description": "Priority routing via xclis"
-        }
-      ],
-      "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",
-      "supports_reasoning_summaries": true,
-      "default_reasoning_summary": "auto",
-      "support_verbosity": false,
-      "apply_patch_tool_type": "freeform",
-      "truncation_policy": {
-        "mode": "tokens",
-        "limit": 10000
-      },
-      "supports_parallel_tool_calls": false,
-      "supports_image_detail_original": false,
-      "experimental_supported_tools": [],
-      "context_window": 131072,
-      "max_context_window": 131072,
       "effective_context_window_percent": 90,
       "input_modalities": [
         "text"
@@ -807,7 +1138,7 @@
     {
       "slug": "glm-5.3",
       "display_name": "GLM-5.3",
-      "description": "Zhipu GLM-5.3 via xclis GPT-Stable. Text only; 1M context; reasoning low, high, or max.",
+      "description": "Zhipu GLM-5.3 via xcli.si GPT-STABLE. Text only; 1M context; reasoning low, high, or max.",
       "default_reasoning_level": "max",
       "supported_reasoning_levels": [
         {
@@ -826,12 +1157,12 @@
       "shell_type": "unified_exec",
       "visibility": "list",
       "supported_in_api": true,
-      "priority": 29,
+      "priority": 26,
       "service_tiers": [
         {
           "id": "priority",
           "name": "Priority",
-          "description": "Priority routing via xclis"
+          "description": "Priority routing via xcli.si"
         }
       ],
       "base_instructions": "You are Codex, a coding agent. Collaborate with the user in this workspace.",

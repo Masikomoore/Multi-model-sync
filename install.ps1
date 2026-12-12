@@ -8,7 +8,7 @@ $env:CODEX_HOME or $HOME\.codex and forwards setup options to the shared
 Python implementation.
 
 .EXAMPLE
-.\install.ps1 -ProviderRegion us -Model gpt-6.1-sol
+.\install.ps1 -ProviderRegion us -Model gpt-6.2-sol
 #>
 [CmdletBinding()]
 param(
@@ -21,9 +21,12 @@ param(
     [ValidateSet("us", "jp")]
     [string]$ProviderRegion,
     [string]$ProviderUrl,
+    [string]$EnvKey,
+    [switch]$SkipKeyCheck,
+    [switch]$SwitchToKeyGroup,
+    [switch]$AllowGroupMismatch,
     [switch]$Reconfigure,
     [switch]$NonInteractive,
-    [switch]$ApiKeyStdin,
     [switch]$Help
 )
 
@@ -35,10 +38,10 @@ if ($Help) {
 }
 
 if (-not $SourceUrl) {
-    $SourceUrl = if ($env:CODEX_MODEL_SOURCE_URL) { $env:CODEX_MODEL_SOURCE_URL } else { "https://xclis.ai/pricing" }
+    $SourceUrl = if ($env:CODEX_MODEL_SOURCE_URL) { $env:CODEX_MODEL_SOURCE_URL } else { "https://xcli.si/pricing" }
 }
 if (-not $Group) {
-    $Group = if ($env:CODEX_MODEL_GROUP) { $env:CODEX_MODEL_GROUP } else { "GPT-稳定-STABLE" }
+    $Group = if ($env:CODEX_MODEL_GROUP) { $env:CODEX_MODEL_GROUP } else { "GPT-STABLE" }
 }
 if (-not $Platform) {
     $Platform = if ($env:CODEX_MODEL_PLATFORM) { $env:CODEX_MODEL_PLATFORM } else { "openai" }
@@ -135,14 +138,23 @@ if ($ProviderRegion) {
 if ($ProviderUrl) {
     $setupArgs += @("--provider-url", $ProviderUrl)
 }
+if ($EnvKey) {
+    $setupArgs += @("--env-key", $EnvKey)
+}
+if ($SkipKeyCheck) {
+    $setupArgs += "--skip-key-check"
+}
+if ($SwitchToKeyGroup) {
+    $setupArgs += "--switch-to-key-group"
+}
+if ($AllowGroupMismatch) {
+    $setupArgs += "--allow-group-mismatch"
+}
 if ($Reconfigure) {
     $setupArgs += "--reconfigure"
 }
 if ($NonInteractive) {
     $setupArgs += "--non-interactive"
-}
-if ($ApiKeyStdin) {
-    $setupArgs += "--api-key-stdin"
 }
 
 & $python @pythonPrefix $setupScript @setupArgs

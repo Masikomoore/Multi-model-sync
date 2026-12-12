@@ -14,9 +14,9 @@ The preferred xclis-compatible response is an envelope with `data`, where `data.
         "platforms": [
           {
             "platform": "openai",
-            "groups": [{"id": 1, "name": "GPT-稳定-STABLE"}],
+            "groups": [{"id": 20, "name": "GPT-STABLE"}],
             "supported_models": [
-              {"name": "gpt-6.1-sol", "pricing": {"input_price_per_million": 0.1}}
+              {"name": "gpt-6.2-sol", "pricing": {"input_price_per_million": 0.1}}
             ]
           }
         ]
@@ -43,7 +43,7 @@ Important fields observed in the current catalog include:
 - `service_tiers`, `base_instructions`, `truncation_policy`
 - `input_modalities`, tool support flags, and verbosity fields
 
-The official Codex catalog schema is not fully documented. Therefore price rows must never be used to invent context windows, tools, modalities, or reasoning levels. A new slug is cloned from an explicit family template in the existing catalog or from `--template-slug`; if no safe template exists, the sync fails before writing.
+The official Codex catalog schema is not fully documented. Therefore price rows must never be used to invent context windows, tools, modalities, or reasoning levels. A new slug uses an exact bundled template when available, otherwise clones from an explicit family template in the existing catalog or bundled template, and falls back to `--template-slug` only when no family template matches; if no safe template exists, the sync fails before writing.
 
 ## Safety invariants
 

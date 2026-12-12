@@ -16,6 +16,7 @@
 
 ## 特性
 
+- **执行前先验 Key 分组**：每次同步或安装向导第一步会自动检测本机 Codex 客户端当前使用的 API Key（从 `config.toml`、`env_key` / 环境变量、`~/.codex/.env`、`auth.json` 读取）是否属于目标分组（默认 `GPT-STABLE`）；若不一致，会读出该 Key 的实际分组与平台，让用户决定切换为实际分组、保留目标分组还是中止更换 Key，确认切换后再继续后续任务。
 - 优先读取中转站公开 JSON 接口，不依赖页面 DOM 抓取。
 - 默认只执行 dry-run；只有显式传入 `--apply` 才会写入本地目录。
 - 保留已有模型的完整配置；新模型只从同族模板克隆，不猜测上下文、工具或推理能力。
@@ -25,7 +26,7 @@
 - 更新前自动生成时间戳备份，并使用原子替换写入。
 - 支持使用 `--payload` 导入已捕获的 JSON，便于测试或需要浏览器会话的中转站。
 - 安装时自动把 Codex 的 `config.toml` 指向模型目录，避免只安装 Skill 但 Codex 不加载自定义模型。
-- 首次安装时提供交互式向导：同步模型、选择默认模型、选择 US/JP 中转站、配置 API Key、OpenAI 登录认证和功能开关。
+- 首次安装时提供交互式向导：同步模型、选择默认模型、选择 US/JP 中转站、配置 `env_key` 认证环境变量名和功能开关。
 - xclis 只是默认案例，不是功能边界；可通过 `--source-url`、`--group`、`--platform` 或 `--payload` 接入其他兼容中转站。
 
 ## 安装
@@ -85,14 +86,14 @@ C:\Users\<用户名>\.codex
 .\install.ps1 `
   -Catalog "$env:USERPROFILE\.codex\model-catalogs\custom-models.json" `
   -ProviderRegion us `
-  -Model gpt-6.1-sol
+  -Model gpt-6.2-sol
 ```
 
 非交互安装：
 
 ```powershell
-$env:CODEX_API_KEY = "从安全环境变量注入"
-.\install.ps1 -NonInteractive -ProviderRegion us -Model gpt-6.1-sol
+.\install.ps1 -NonInteractive -ProviderRegion us -Model gpt-6.2-sol -EnvKey XCLI_API_KEY
+$env:XCLI_API_KEY = "sk-..."
 ```
 
 如果 Python 启动器没有加入 PATH，可设置：
@@ -107,16 +108,21 @@ PowerShell 入口只负责复制文件、定位 Python 和转发参数，实际�
 
 首次安装会：
 
-1. 使用 xclis `GPT-稳定-STABLE / openai` 分组同步模型；
-2. 在同步后的模型列表中选择默认模型；
-3. 选择北美 `https://us.xclis.ai` 或亚洲 `https://jp.xclis.ai`；
-4. 以隐藏输入方式询问 API Key，直接回车则写入 `YOUR-API-KEY` 占位符；
-5. 询问是否启用 OpenAI 登录认证、生图和手机/App 远程控制相关配置；
-6. 展示脱敏摘要，确认后备份并更新 `config.toml`。
+1. **第一步校验本机客户端当前 API Key 所属分组**：核对是否为 `GPT-STABLE`，若不是则展示实际分组并让用户决定是否切换到正确分组（若本机尚未配置 Key，可临时隐藏输入验证或选择跳过）；
+2. 使用确认后的分组（默认 xcli.si `GPT-STABLE / openai`）同步模型；
+3. 在同步后的可见模型列表中选择默认模型（推荐 `gpt-6.2-sol`）；
+4. 选择北美 `https://us.xcli.si` 或亚洲 `https://jp.xcli.si`；
+5. 确认存放 API Key 的环境变量名（默认 `XCLI_API_KEY`，写入 `[model_providers.xcli]` 的 `env_key` 与顶层 `preferred_auth_method = "apikey"`）；
+6. 询问是否启用生图和手机/App 远程控制相关配置；
+7. 展示摘要，确认后备份并更新 `config.toml`。
 
-API Key 不会出现在终端输出、命令行参数或模型目录中。若留空，向导会输出需要编辑的 `config.toml` 路径。
+API Key 不会写入 `config.toml`、模型目录或命令行参数。配置完成后，在运行 Codex 的终端设置环境变量即可：
 
-已有 `xclis_ai` 配置时，重复运行安装脚本只同步模型并保留现有 provider 配置。需要重新选择时：
+```bash
+export XCLI_API_KEY="sk-..."
+```
+
+已有 `xcli`（或旧版 `xclis_ai`）配置时，重复运行安装脚本只同步模型并保留现有 provider 配置。需要切换到新版配置或重新选择时：
 
 ```bash
 ./install.sh --reconfigure
@@ -125,15 +131,16 @@ API Key 不会出现在终端输出、命令行参数或模型目录中。若留
 非交互安装示例：
 
 ```bash
-CODEX_API_KEY='从安全环境变量注入' ./install.sh \
+./install.sh \
   --non-interactive \
-  --model gpt-6.1-sol \
-  --provider-region us
+  --model gpt-6.2-sol \
+  --provider-region us \
+  --env-key XCLI_API_KEY
 ```
 
-也支持 `CODEX_DEFAULT_MODEL`、`CODEX_PROVIDER_REGION`、`CODEX_REQUIRES_OPENAI_AUTH`、`CODEX_IMAGE_GENERATION` 和 `CODEX_REMOTE_CONNECTIONS` 环境变量。
+也支持 `CODEX_DEFAULT_MODEL`、`CODEX_PROVIDER_ENV_KEY`、`CODEX_IMAGE_GENERATION` 和 `CODEX_REMOTE_CONNECTIONS` 环境变量。
 
-`requires_openai_auth`、`features.image_generation` 和 `features.remote_connections` 属于版本相关配置。向导只在用户确认后写入；如启用 OpenAI 登录认证，配置完成后还需执行 `codex login`。
+`features.image_generation` 和 `features.remote_connections` 属于版本相关配置，向导只在用户确认后写入。
 
 ## 模型同步更新指令
 
@@ -156,8 +163,8 @@ CODEX_API_KEY='从安全环境变量注入' ./install.sh \
 
 ```bash
 ~/.codex/skills/codex-model-sync/scripts/sync_catalog.sh \
-  --source-url https://xclis.ai/pricing \
-  --group 'GPT-稳定-STABLE' \
+  --source-url https://xcli.si/pricing \
+  --group 'GPT-STABLE' \
   --platform openai \
   --catalog "${CODEX_HOME:-$HOME/.codex}/model-catalogs/custom-models.json"
 ```
@@ -166,8 +173,8 @@ CODEX_API_KEY='从安全环境变量注入' ./install.sh \
 
 ```bash
 ~/.codex/skills/codex-model-sync/scripts/sync_catalog.sh \
-  --source-url https://xclis.ai/pricing \
-  --group 'GPT-稳定-STABLE' \
+  --source-url https://xcli.si/pricing \
+  --group 'GPT-STABLE' \
   --platform openai \
   --catalog "${CODEX_HOME:-$HOME/.codex}/model-catalogs/custom-models.json" \
   --apply
@@ -196,7 +203,15 @@ CODEX_API_KEY='从安全环境变量注入' ./install.sh \
 | `--prune` | 删除分组中不存在的本地模型；省略时只把它们设为 `hide` |
 | `--include-image` | 包含图像计费模型 |
 | `--exclude-model` | 额外排除模型；可重复传入，默认排除四个已配置模型 |
-| `--template-slug` | 为新模型指定模板，可重复传入 |
+| `--template-slug` | 同族模板缺失时的兜底模板，可重复传入（不会覆盖已匹配到的同族模板） |
+| `--codex-home` | Codex 配置目录，默认 `~/.codex`（用于第一步读取本机客户端配置） |
+| `--config` | 指定 `config.toml` 路径 |
+| `--provider-url` | 覆盖第一步 Key 分组校验所使用的中转网关地址 |
+| `--env-key` | 指定存放中转 API Key 的环境变量名（默认 `XCLI_API_KEY`） |
+| `--skip-key-check` | 跳过第一步本机 Key 分组校验 |
+| `--switch-to-key-group` | 非交互模式下，若 Key 分组不一致则自动切换到 Key 的实际分组并继续 |
+| `--allow-group-mismatch` | 非交互模式下，即使 Key 分组不一致仍继续按 `--group` 执行 |
+| `--non-interactive` | 禁用交互提示（分组不一致时返回退出码 `3` 等待用户确认） |
 | `--json` | 输出机器可读 JSON |
 
 也可以只重新配置 Codex，而不复制 Skill：
@@ -207,13 +222,14 @@ CODEX_API_KEY='从安全环境变量注入' ./install.sh \
 
 ## 安全行为
 
-- 只请求公开 JSON 接口，不自动提交 Cookie、API Key 或 Bearer Token。
+- 拉取价格与模型列表只请求公开 JSON 接口，不提交任何 Cookie、API Key 或 Bearer Token。
+- 第一步 Key 分组校验仅向已配对的 HTTPS 中转网关发起只读请求（`GET /v1/sub2api/billing?include=group`，旧网关回退 `GET /v1/usage`）；API Key 不会打印到终端、写入日志、写入模型目录或 `config.toml`，也不会在未配置中转 `OPENAI_BASE_URL` 时把官方 `OPENAI_API_KEY` 发往中转站。可通过 `--skip-key-check` 显式关闭。
 - 分组不存在、匹配多个平台、模型为空、模型重复或新模型缺少安全模板时会停止。
 - 来源列表比当前非图像模型少过一半时会停止，避免异常接口把大量模型隐藏或删除。
 - 每次应用都会生成类似以下备份：
 
 ```text
-custom-models.json.bak-20260930-120000-GPT---STABLE
+custom-models.json.bak-20261212-120000-GPT-STABLE
 ```
 
 回滚：
@@ -230,6 +246,7 @@ cp /path/to/custom-models.json.bak-YYYYMMDD-HHMMSS-group \
 本项目只使用 Python 标准库：
 
 ```bash
+python3 scripts/test_key_group.py
 python3 scripts/test_sync_catalog.py
 python3 scripts/test_configure_codex.py
 python3 scripts/test_setup_codex.py
@@ -258,7 +275,9 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .
 │   ├── configure_codex.py
 │   ├── configure_codex.sh
 │   ├── configure_codex.ps1
+│   ├── key_group.py
 │   ├── test_configure_codex.py
+│   ├── test_key_group.py
 │   ├── setup_codex.py
 │   ├── setup_codex.sh
 │   ├── setup_codex.ps1
